@@ -35,3 +35,16 @@ This project was developed by *Rodrigo Teixeira* (*up202404802@fe.up.pt*), *Rui 
 ![Level Up Screenshot](/resources/screenshots/levelup.png)
 ![Death Screen Screenshot](/resources/screenshots/death.png)
 ![Win Screen Screenshot](/resources/screenshots/win.png)
+
+
+## Testing
+
+Unit test suite developed with JUnit 5 for the TVVS course.
+
+| Stage | Test class | Decision coverage |
+|---|---|---|
+| (a) Black-box (ECP and BVA) | `BlackBoxTests` | 3.14% (18 of 573 branches) |
+
+### Coverage (a): black-box tests
+
+![JaCoCo report after the black-box tests](docs/screenshots/Screenshot%20From%202026-12-31%2011-48-05.png)
