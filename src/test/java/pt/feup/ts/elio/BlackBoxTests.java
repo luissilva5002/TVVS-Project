@@ -2,11 +2,21 @@ package pt.feup.ts.elio;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import pt.feup.ts.elio.model.Arena;
 import pt.feup.ts.elio.model.Position;
 import pt.feup.ts.elio.model.enemy.Enemy;
 import pt.feup.ts.elio.model.enemy.EnemyFactory;
+import pt.feup.ts.elio.model.hero.Hero;
+import pt.feup.ts.elio.model.movingStrategies.ChaseHeroStrategy;
+import pt.feup.ts.elio.model.movingStrategies.RandomStrategy;
+import pt.feup.ts.elio.model.movingStrategies.RoamToCenterStrategy;
+import pt.feup.ts.elio.model.movingStrategies.SmartStrategy;
+
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class BlackBoxTests {
 
@@ -60,5 +70,63 @@ class BlackBoxTests {
         Enemy enemy = EnemyFactory.createEnemy(Enemy.EnemyType.RUNNER, x, y, 1);
 
         assertEquals(new Position(x, y), enemy.getPosition(), "position");
+    }
+
+    // SmartStrategy.move: BVA on the hero distance (10) and the center distance (10 on x, 7 on y)
+    @ParameterizedTest
+    @CsvSource({
+            // enemy x, y, hero x, y, arena width, height, expected behaviour
+            // hero rule, enemy far from the center
+            " 30, 20, 30, 20, 200, 100, CHASE",
+            " 30, 20, 20, 20, 200, 100, CHASE",
+            " 30, 20, 19, 20, 200, 100, ROAM",
+            " 30, 20, 40, 20, 200, 100, CHASE",
+            " 30, 20, 41, 20, 200, 100, ROAM",
+            " 30, 20, 30, 10, 200, 100, CHASE",
+            " 30, 20, 30,  9, 200, 100, ROAM",
+            " 30, 20, 30, 30, 200, 100, CHASE",
+            " 30, 20, 30, 31, 200, 100, ROAM",
+            " 30, 20, 20, 10, 200, 100, CHASE",
+            // center rule, hero far away
+            "100, 50,  0,  0, 200, 100, RANDOM",
+            "110, 50,  0,  0, 200, 100, RANDOM",
+            "111, 50,  0,  0, 200, 100, ROAM",
+            " 90, 50,  0,  0, 200, 100, RANDOM",
+            " 89, 50,  0,  0, 200, 100, ROAM",
+            "100, 57,  0,  0, 200, 100, RANDOM",
+            "100, 58,  0,  0, 200, 100, ROAM",
+            "100, 43,  0,  0, 200, 100, RANDOM",
+            "100, 42,  0,  0, 200, 100, ROAM",
+            // both rules true: the hero rule wins
+            "100, 50, 95, 50, 200, 100, CHASE",
+            // odd arena size: the center is truncated to (50, 25)
+            " 61, 25,  0,  0, 101,  51, ROAM",
+            " 50, 33,  0,  0, 101,  51, ROAM"
+    })
+    void smartStrategyChoosesBehaviour(int enemyX, int enemyY, int heroX, int heroY,
+                                       int width, int height, String behaviour) {
+        Enemy enemy = mock(Enemy.class);
+        Arena arena = mock(Arena.class);
+        Hero hero = mock(Hero.class);
+        when(enemy.getPosition()).thenReturn(new Position(enemyX, enemyY));
+        when(hero.getPosition()).thenReturn(new Position(heroX, heroY));
+        when(arena.getHero()).thenReturn(hero);
+        when(arena.getWidth()).thenReturn(width);
+        when(arena.getHeight()).thenReturn(height);
+
+        RandomStrategy random = mock(RandomStrategy.class);
+        ChaseHeroStrategy chase = mock(ChaseHeroStrategy.class);
+        RoamToCenterStrategy roam = mock(RoamToCenterStrategy.class);
+        Map<String, Position> results = Map.of(
+                "CHASE", new Position(1, 1),
+                "RANDOM", new Position(2, 2),
+                "ROAM", new Position(3, 3));
+        when(chase.move(enemy, arena)).thenReturn(results.get("CHASE"));
+        when(random.move(enemy, arena)).thenReturn(results.get("RANDOM"));
+        when(roam.move(enemy, arena)).thenReturn(results.get("ROAM"));
+
+        Position next = new SmartStrategy(random, chase, roam).move(enemy, arena);
+
+        assertEquals(results.get(behaviour), next, behaviour);
     }
 }
