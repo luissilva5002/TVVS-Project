@@ -46,10 +46,11 @@ Unit test suite developed with JUnit 5 for the TVVS course.
 | (a) Black-box (ECP and BVA) | `BlackBoxTests` | 3.14% (18 of 573 branches) |
 | (b) + Property-based | `PBTests` | 4.71% (27 of 573 branches) |
 | (c) + Structural (white-box) | `*WhiteBoxTests` | 97.21% (557 of 573 branches) |
+| (d) + Mutation | `*MutationTests` | 97.38% (558 of 573 branches) |
 
 ### Coverage (a): black-box tests
 
-![JaCoCo report after the black-box tests](docs/screenshots/Screenshot%20From%202026-12-31%2011-48-05.png)
+![JaCoCo report after the black-box tests](docs/screenshots/coverage-a-black-box.png)
 
 ### Coverage (b): with property-based tests
 
@@ -59,6 +60,10 @@ Unit test suite developed with JUnit 5 for the TVVS course.
 
 ![JaCoCo report after the white-box tests](docs/screenshots/coverage-c-white-box.png)
 
+### Coverage (d): with mutation tests
+
+![JaCoCo report after the mutation tests](docs/screenshots/coverage-d-mutation.png)
+
 ## Mutation testing
 
 Mutation score measured with PIT 1.20.3.
@@ -66,7 +71,12 @@ Mutation score measured with PIT 1.20.3.
 | Stage | Mutants killed | Mutation score | Test strength |
 |---|---|---|---|
 | (e) Before mutation tests | 891 of 954 | 93.40% | 94% |
+| (f) After mutation tests | 942 of 954 | 98.74% | 99% |
 
 ### Mutation score (e): before the mutation tests
 
 ![PIT report before the mutation tests](docs/screenshots/mutation-e-before.png)
+
+### Mutation score (f): after the mutation tests
+
+![PIT report after the mutation tests](docs/screenshots/mutation-f-after.png)
