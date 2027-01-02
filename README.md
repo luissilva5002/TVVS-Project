@@ -49,7 +49,7 @@ Unit test suite developed with JUnit 5 for the TVVS course.
 
 ### Coverage (a): black-box tests
 
-![JaCoCo report after the black-box tests](docs/screenshots/coverage-a-white-box.png)
+![JaCoCo report after the black-box tests](docs/screenshots/Screenshot%20From%202026-12-31%2011-48-05.png)
 
 ### Coverage (b): with property-based tests
 
@@ -58,3 +58,15 @@ Unit test suite developed with JUnit 5 for the TVVS course.
 ### Coverage (c): with white-box tests
 
 ![JaCoCo report after the white-box tests](docs/screenshots/coverage-c-white-box.png)
+
+## Mutation testing
+
+Mutation score measured with PIT 1.20.3.
+
+| Stage | Mutants killed | Mutation score | Test strength |
+|---|---|---|---|
+| (e) Before mutation tests | 891 of 954 | 93.40% | 94% |
+
+### Mutation score (e): before the mutation tests
+
+![PIT report before the mutation tests](docs/screenshots/mutation-e-before.png)
