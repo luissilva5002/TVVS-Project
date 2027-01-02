@@ -45,11 +45,16 @@ Unit test suite developed with JUnit 5 for the TVVS course.
 |---|---|---|
 | (a) Black-box (ECP and BVA) | `BlackBoxTests` | 3.14% (18 of 573 branches) |
 | (b) + Property-based | `PBTests` | 4.71% (27 of 573 branches) |
+| (c) + Structural (white-box) | `*WhiteBoxTests` | 97.21% (557 of 573 branches) |
 
 ### Coverage (a): black-box tests
 
-![JaCoCo report after the black-box tests](docs/screenshots/Screenshot%20From%202026-12-31%2011-48-05.png)
+![JaCoCo report after the black-box tests](docs/screenshots/coverage-a-white-box.png)
 
 ### Coverage (b): with property-based tests
 
 ![JaCoCo report after the property-based tests](docs/screenshots/coverage-b-property-based.png)
+
+### Coverage (c): with white-box tests
+
+![JaCoCo report after the white-box tests](docs/screenshots/coverage-c-white-box.png)
